@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Ubuntu Laptops Compatibility{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style type="text/tailwindcss">
+        @media print {
+            .no-print {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="bg-blue-600 text-white shadow-md no-print">
+        <div class="container mx-auto px-4 py-4">
+            <h1 class="text-2xl font-bold">
+                <a href="{{ root }}index.html" class="hover:text-blue-100">Ubuntu Laptops Compatibility</a>
+            </h1>
+            <p class="text-blue-100 text-sm">Find the perfect Ubuntu-compatible laptop</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-4 py-8">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-300 mt-auto no-print">
+        <div class="container mx-auto px-4 py-6 text-center text-sm">
+            <p>Ubuntu Laptops Compatibility Database</p>
+            <p class="mt-2">Data sourced from community reviews, official certifications, and compatibility reports</p>
+            <p class="mt-2 text-gray-400">Last updated: {{ generation_date }}</p>
+        </div>
+    </footer>
+</body>
+</html>

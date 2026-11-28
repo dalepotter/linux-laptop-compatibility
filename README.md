@@ -10,6 +10,13 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
+## Generate the site
+
+```bash
+python generate.py
+xdg-open output/index.html  # macOS: open output/index.html
+```
+
 ## Testing
 
 ```bash

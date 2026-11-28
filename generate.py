@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""
+Ubuntu Laptops Compatibility Static Site Generator
+Generates a static website from ubuntu_laptops_compatability_template.csv
+"""
+
+import shutil
+from datetime import datetime
+from pathlib import Path
+
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+# Configuration
+OUTPUT_DIR = 'output'
+TEMPLATES_DIR = 'templates'
+
+
+def generate_site(laptops, output_dir=OUTPUT_DIR):
+    """Generate the static site into output_dir"""
+    env = Environment(
+        loader=FileSystemLoader(TEMPLATES_DIR),
+        autoescape=select_autoescape(['html']),
+    )
+
+    output_path = Path(output_dir)
+    if output_path.exists():
+        shutil.rmtree(output_path)
+    output_path.mkdir(parents=True)
+
+    context = {
+        'generation_date': datetime.now().strftime('%Y-%m-%d'),
+        'root': '',
+    }
+
+    index_html = env.get_template('index.html').render(laptops=laptops, **context)
+    (output_path / 'index.html').write_text(index_html, encoding='utf-8')
+
+    return output_path
+
+
+def main():
+    """Main entry point"""
+    output_path = generate_site([])
+    print(f"Site generated in {output_path.absolute()}")
+    return 0
+
+
+if __name__ == '__main__':
+    exit(main())
