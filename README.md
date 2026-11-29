@@ -1,5 +1,7 @@
 # Ubuntu Laptops Compatibility Database
 
+[![Tests](https://github.com/dalepotter/linux-laptop-compatibility/actions/workflows/test.yml/badge.svg)](https://github.com/dalepotter/linux-laptop-compatibility/actions/workflows/test.yml)
+
 A static site generator that transforms Ubuntu laptops compatibility data into an interactive, searchable website.
 
 ## Setup
