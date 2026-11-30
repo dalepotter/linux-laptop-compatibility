@@ -2,6 +2,8 @@
 
 [![Tests](https://github.com/dalepotter/linux-laptop-compatibility/actions/workflows/test.yml/badge.svg)](https://github.com/dalepotter/linux-laptop-compatibility/actions/workflows/test.yml)
 
+**Live site:** https://dalepotter.github.io/linux-laptop-compatibility/
+
 A static site generator that transforms Ubuntu laptops compatibility data into an interactive, searchable website.
 
 ## Setup
@@ -18,6 +20,11 @@ pip install -r requirements.txt
 python generate.py
 xdg-open output/index.html  # macOS: open output/index.html
 ```
+
+## Deployment
+
+Every push to `main` runs the tests ("Run Tests" workflow). When they pass,
+the "Deploy to GitHub Pages" workflow generates the site and publishes it.
 
 ## Testing
 
