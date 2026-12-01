@@ -1,3 +1,5 @@
+import csv
+
 import pytest
 from pathlib import Path
 
@@ -20,3 +22,21 @@ def sample_laptop_data():
         'confidence': 'High',
         'wifi_status': 'Works',
     }
+
+
+@pytest.fixture
+def make_csv(tmp_path):
+    """Write rows (a list of {column: value} dicts) to a CSV file and return its path"""
+    def _make_csv(rows):
+        path = tmp_path / 'laptops.csv'
+        columns = []
+        for row in rows:
+            for column in row:
+                if column not in columns:
+                    columns.append(column)
+        with open(path, 'w', encoding='utf-8', newline='') as f:
+            writer = csv.DictWriter(f, fieldnames=columns)
+            writer.writeheader()
+            writer.writerows(rows)
+        return path
+    return _make_csv

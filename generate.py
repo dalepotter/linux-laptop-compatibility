@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
 Ubuntu Laptops Compatibility Static Site Generator
-Generates a static website from ubuntu_laptops_compatability_template.csv
+Generates a static website from ubuntu_laptops_compatability_data.csv
 """
 
+import csv
 import shutil
 from datetime import datetime
 from pathlib import Path
@@ -11,8 +12,30 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 # Configuration
+CSV_FILE = 'ubuntu_laptops_compatability_data.csv'
 OUTPUT_DIR = 'output'
 TEMPLATES_DIR = 'templates'
+
+
+def parse_csv(csv_path=CSV_FILE):
+    """Parse the CSV file and return a list of laptop dictionaries"""
+    laptops = []
+
+    with open(csv_path, 'r', encoding='utf-8') as f:
+        reader = csv.DictReader(f)
+
+        for row in reader:
+            model = (row.get('Model') or '').strip()
+
+            # Skip empty rows
+            if not model:
+                continue
+
+            laptops.append({
+                'model': model,
+            })
+
+    return laptops
 
 
 def generate_site(laptops, output_dir=OUTPUT_DIR):
@@ -40,7 +63,9 @@ def generate_site(laptops, output_dir=OUTPUT_DIR):
 
 def main():
     """Main entry point"""
-    output_path = generate_site([])
+    laptops = parse_csv()
+    print(f"Parsed {len(laptops)} laptops")
+    output_path = generate_site(laptops)
     print(f"Site generated in {output_path.absolute()}")
     return 0
 

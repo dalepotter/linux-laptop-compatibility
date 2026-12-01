@@ -6,6 +6,10 @@
 
 A static site generator that transforms Ubuntu laptops compatibility data into an interactive, searchable website.
 
+## Features
+
+- Lists every laptop in `ubuntu_laptops_compatability_data.csv`
+
 ## Setup
 
 ```bash

@@ -1,4 +1,4 @@
-from generate import generate_site
+from generate import generate_site, parse_csv
 
 
 def test_generate_site_writes_index(temp_output_dir):
@@ -23,3 +23,16 @@ def test_generate_site_replaces_previous_output(temp_output_dir):
     stale.write_text('old')
     generate_site([], temp_output_dir)
     assert not stale.exists()
+
+
+def test_index_has_one_row_per_laptop(temp_output_dir):
+    laptops = parse_csv()
+    generate_site(laptops, temp_output_dir)
+    html = (temp_output_dir / 'index.html').read_text()
+    assert html.count('class="laptop-row') == len(laptops)
+
+
+def test_index_lists_laptop_models(temp_output_dir):
+    generate_site([{'model': 'Dell XPS 13'}], temp_output_dir)
+    html = (temp_output_dir / 'index.html').read_text()
+    assert 'Dell XPS 13' in html

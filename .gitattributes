@@ -1,0 +1,2 @@
+# Store CSV data with LF line endings, however it was written
+*.csv text eol=lf
