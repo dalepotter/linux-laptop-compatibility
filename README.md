@@ -8,7 +8,7 @@ A static site generator that transforms Ubuntu laptops compatibility data into a
 
 ## Features
 
-- Lists every laptop in `ubuntu_laptops_compatability_data.csv`
+- Lists every laptop in `ubuntu_laptops_compatability_data.csv`, with its release year
 
 ## Setup
 

@@ -33,6 +33,7 @@ def parse_csv(csv_path=CSV_FILE):
 
             laptops.append({
                 'model': model,
+                'year': (row.get('Release year-month (e.g. 2015-01)') or '').strip(),
             })
 
     return laptops

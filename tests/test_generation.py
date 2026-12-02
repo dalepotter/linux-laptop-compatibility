@@ -36,3 +36,9 @@ def test_index_lists_laptop_models(temp_output_dir):
     generate_site([{'model': 'Dell XPS 13'}], temp_output_dir)
     html = (temp_output_dir / 'index.html').read_text()
     assert 'Dell XPS 13' in html
+
+
+def test_index_shows_release_year(temp_output_dir):
+    generate_site([{'model': 'Dell XPS 13', 'year': '2021-03'}], temp_output_dir)
+    html = (temp_output_dir / 'index.html').read_text()
+    assert '2021-03' in html

@@ -17,12 +17,16 @@
                     <th class="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
                         Model
                     </th>
+                    <th class="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                        Year
+                    </th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-200">
                 {% for laptop in laptops %}
                 <tr class="laptop-row hover:bg-gray-50">
                     <td class="px-4 py-3 font-medium">{{ laptop.model }}</td>
+                    <td class="px-4 py-3 text-sm text-gray-700">{{ laptop.year }}</td>
                 </tr>
                 {% endfor %}
             </tbody>

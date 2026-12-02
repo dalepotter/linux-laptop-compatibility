@@ -20,3 +20,13 @@ def test_model_is_stripped(make_csv):
 def test_rows_without_a_model_are_skipped(make_csv):
     path = make_csv([{'Model': 'Dell XPS 13'}, {'Model': ''}, {'Model': '   '}])
     assert [laptop['model'] for laptop in parse_csv(path)] == ['Dell XPS 13']
+
+
+def test_year_is_parsed(make_csv):
+    path = make_csv([{'Model': 'Dell XPS 13', 'Release year-month (e.g. 2015-01)': ' 2021-03 '}])
+    assert parse_csv(path)[0]['year'] == '2021-03'
+
+
+def test_missing_year_is_empty(make_csv):
+    path = make_csv([{'Model': 'Dell XPS 13', 'Release year-month (e.g. 2015-01)': ''}])
+    assert parse_csv(path)[0]['year'] == ''
