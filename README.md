@@ -9,6 +9,7 @@ A static site generator that transforms Ubuntu laptops compatibility data into a
 ## Features
 
 - Lists every laptop in `ubuntu_laptops_compatability_data.csv`, with its release year
+- Shows how confident the data is that each laptop runs Ubuntu well (High / Medium / Low / Unknown)
 
 ## Setup
 

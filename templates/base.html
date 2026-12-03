@@ -6,6 +6,21 @@
     <title>{% block title %}Ubuntu Laptops Compatibility{% endblock %}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style type="text/tailwindcss">
+        .badge {
+            @apply inline-block px-2 py-1 text-xs font-semibold rounded;
+        }
+        .confidence-high {
+            @apply bg-green-100 text-green-800 border border-green-300;
+        }
+        .confidence-medium {
+            @apply bg-yellow-100 text-yellow-800 border border-yellow-300;
+        }
+        .confidence-low {
+            @apply bg-red-100 text-red-800 border border-red-300;
+        }
+        .confidence-unknown {
+            @apply bg-gray-100 text-gray-800 border border-gray-300;
+        }
         @media print {
             .no-print {
                 display: none;

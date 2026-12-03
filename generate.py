@@ -17,6 +17,18 @@ OUTPUT_DIR = 'output'
 TEMPLATES_DIR = 'templates'
 
 
+def normalise_confidence(text):
+    """Reduce free-text confidence to High, Medium, Low or Unknown"""
+    text = (text or '').lower()
+    if 'high' in text:
+        return 'High'
+    if 'medium' in text:
+        return 'Medium'
+    if 'low' in text:
+        return 'Low'
+    return 'Unknown'
+
+
 def parse_csv(csv_path=CSV_FILE):
     """Parse the CSV file and return a list of laptop dictionaries"""
     laptops = []
@@ -34,6 +46,7 @@ def parse_csv(csv_path=CSV_FILE):
             laptops.append({
                 'model': model,
                 'year': (row.get('Release year-month (e.g. 2015-01)') or '').strip(),
+                'confidence': normalise_confidence(row.get('Confidence level on overall Ubuntu compatibility')),
             })
 
     return laptops

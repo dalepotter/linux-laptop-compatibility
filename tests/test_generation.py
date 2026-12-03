@@ -42,3 +42,9 @@ def test_index_shows_release_year(temp_output_dir):
     generate_site([{'model': 'Dell XPS 13', 'year': '2021-03'}], temp_output_dir)
     html = (temp_output_dir / 'index.html').read_text()
     assert '2021-03' in html
+
+
+def test_index_shows_confidence_badge(temp_output_dir):
+    generate_site([{'model': 'Dell XPS 13', 'confidence': 'High'}], temp_output_dir)
+    html = (temp_output_dir / 'index.html').read_text()
+    assert 'class="badge confidence-high">High<' in html

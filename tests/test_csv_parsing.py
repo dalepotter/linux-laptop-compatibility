@@ -30,3 +30,8 @@ def test_year_is_parsed(make_csv):
 def test_missing_year_is_empty(make_csv):
     path = make_csv([{'Model': 'Dell XPS 13', 'Release year-month (e.g. 2015-01)': ''}])
     assert parse_csv(path)[0]['year'] == ''
+
+
+def test_every_laptop_has_a_normalised_confidence():
+    for laptop in parse_csv():
+        assert laptop['confidence'] in ('High', 'Medium', 'Low', 'Unknown')
