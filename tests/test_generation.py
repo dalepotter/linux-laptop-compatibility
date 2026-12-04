@@ -48,3 +48,10 @@ def test_index_shows_confidence_badge(temp_output_dir):
     generate_site([{'model': 'Dell XPS 13', 'confidence': 'High'}], temp_output_dir)
     html = (temp_output_dir / 'index.html').read_text()
     assert 'class="badge confidence-high">High<' in html
+
+
+def test_index_shows_short_processor(temp_output_dir):
+    laptop = {'model': 'Dell XPS 13', 'processor_short': 'Intel Core i7-1165G7'}
+    generate_site([laptop], temp_output_dir)
+    html = (temp_output_dir / 'index.html').read_text()
+    assert 'Intel Core i7-1165G7' in html

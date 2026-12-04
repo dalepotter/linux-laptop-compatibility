@@ -5,6 +5,7 @@ Generates a static website from ubuntu_laptops_compatability_data.csv
 """
 
 import csv
+import re
 import shutil
 from datetime import datetime
 from pathlib import Path
@@ -29,6 +30,23 @@ def normalise_confidence(text):
     return 'Unknown'
 
 
+def shorten_processor(processor):
+    """Create a shortened processor name for table display"""
+    if not processor:
+        return 'Unknown'
+
+    # Drop anything in brackets, e.g. "(8 cores, up to 4.7GHz)"
+    processor = processor.split('(')[0].strip()
+
+    if len(processor) > 50:
+        match = re.search(r'(Intel Core [^ ]+|AMD Ryzen [^ ]+)', processor)
+        if match:
+            return match.group(1)
+        return processor[:47] + '...'
+
+    return processor
+
+
 def parse_csv(csv_path=CSV_FILE):
     """Parse the CSV file and return a list of laptop dictionaries"""
     laptops = []
@@ -43,9 +61,13 @@ def parse_csv(csv_path=CSV_FILE):
             if not model:
                 continue
 
+            processor = (row.get('Processor (make and model)') or '').strip()
+
             laptops.append({
                 'model': model,
                 'year': (row.get('Release year-month (e.g. 2015-01)') or '').strip(),
+                'processor': processor,
+                'processor_short': shorten_processor(processor),
                 'confidence': normalise_confidence(row.get('Confidence level on overall Ubuntu compatibility')),
             })
 

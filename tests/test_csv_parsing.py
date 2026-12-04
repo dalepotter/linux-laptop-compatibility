@@ -35,3 +35,10 @@ def test_missing_year_is_empty(make_csv):
 def test_every_laptop_has_a_normalised_confidence():
     for laptop in parse_csv():
         assert laptop['confidence'] in ('High', 'Medium', 'Low', 'Unknown')
+
+
+def test_processor_is_parsed_and_shortened(make_csv):
+    path = make_csv([{'Model': 'Dell XPS 13', 'Processor (make and model)': 'Intel Core i7-1165G7 (4 cores)'}])
+    laptop = parse_csv(path)[0]
+    assert laptop['processor'] == 'Intel Core i7-1165G7 (4 cores)'
+    assert laptop['processor_short'] == 'Intel Core i7-1165G7'
