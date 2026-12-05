@@ -55,3 +55,15 @@ def test_index_shows_short_processor(temp_output_dir):
     generate_site([laptop], temp_output_dir)
     html = (temp_output_dir / 'index.html').read_text()
     assert 'Intel Core i7-1165G7' in html
+
+
+def test_index_shows_ram_and_upgradeability(temp_output_dir):
+    laptops = [
+        {'model': 'Upgradeable', 'ram_range': '8GB-64GB', 'ram_upgradeable_flag': 'Yes'},
+        {'model': 'Soldered', 'ram_range': '8GB-16GB', 'ram_upgradeable_flag': 'No'},
+    ]
+    generate_site(laptops, temp_output_dir)
+    html = (temp_output_dir / 'index.html').read_text()
+    assert '8GB-64GB' in html
+    assert '✓' in html
+    assert '✗' in html

@@ -47,6 +47,16 @@ def shorten_processor(processor):
     return processor
 
 
+def yes_no_unknown(text):
+    """Reduce free text such as "Yes (2x SODIMM slots)" to Yes, No or Unknown"""
+    text = (text or '').strip().lower()
+    if text.startswith('yes'):
+        return 'Yes'
+    if text.startswith('no'):
+        return 'No'
+    return 'Unknown'
+
+
 def parse_csv(csv_path=CSV_FILE):
     """Parse the CSV file and return a list of laptop dictionaries"""
     laptops = []
@@ -68,6 +78,9 @@ def parse_csv(csv_path=CSV_FILE):
                 'year': (row.get('Release year-month (e.g. 2015-01)') or '').strip(),
                 'processor': processor,
                 'processor_short': shorten_processor(processor),
+                'ram_range': (row.get('Range of RAM - e.g. 8-32GB ') or '').strip(),
+                'ram_upgradeable': (row.get('Is RAM user-upgradable?') or '').strip(),
+                'ram_upgradeable_flag': yes_no_unknown(row.get('Is RAM user-upgradable?')),
                 'confidence': normalise_confidence(row.get('Confidence level on overall Ubuntu compatibility')),
             })
 

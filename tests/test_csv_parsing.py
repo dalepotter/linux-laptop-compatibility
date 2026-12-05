@@ -42,3 +42,15 @@ def test_processor_is_parsed_and_shortened(make_csv):
     laptop = parse_csv(path)[0]
     assert laptop['processor'] == 'Intel Core i7-1165G7 (4 cores)'
     assert laptop['processor_short'] == 'Intel Core i7-1165G7'
+
+
+def test_ram_fields_are_parsed(make_csv):
+    path = make_csv([{
+        'Model': 'Dell XPS 13',
+        'Range of RAM - e.g. 8-32GB ': '8GB-32GB',
+        'Is RAM user-upgradable?': 'No (soldered to motherboard)',
+    }])
+    laptop = parse_csv(path)[0]
+    assert laptop['ram_range'] == '8GB-32GB'
+    assert laptop['ram_upgradeable'] == 'No (soldered to motherboard)'
+    assert laptop['ram_upgradeable_flag'] == 'No'

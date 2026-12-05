@@ -1,6 +1,6 @@
 import pytest
 
-from generate import normalise_confidence, shorten_processor
+from generate import normalise_confidence, shorten_processor, yes_no_unknown
 
 
 @pytest.mark.parametrize('text, expected', [
@@ -37,3 +37,15 @@ def test_shorten_processor_truncates_other_long_names():
 @pytest.mark.parametrize('empty', ['', None])
 def test_shorten_processor_unknown_when_empty(empty):
     assert shorten_processor(empty) == 'Unknown'
+
+
+@pytest.mark.parametrize('text, expected', [
+    ('Yes (2x DDR4-3200 SODIMM slots)', 'Yes'),
+    ('yes', 'Yes'),
+    ('No (soldered to motherboard)', 'No'),
+    ('', 'Unknown'),
+    (None, 'Unknown'),
+    ('Partially (one slot soldered)', 'Unknown'),
+])
+def test_yes_no_unknown(text, expected):
+    assert yes_no_unknown(text) == expected
