@@ -12,6 +12,7 @@ A static site generator that transforms Ubuntu laptops compatibility data into a
 - Shows how confident the data is that each laptop runs Ubuntu well (High / Medium / Low / Unknown)
 - Shows each laptop's processor, shortened to stay readable
 - Shows RAM range and whether RAM is user-upgradeable
+- Shows the available disk space range
 
 ## Setup
 

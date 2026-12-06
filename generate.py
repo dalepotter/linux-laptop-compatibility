@@ -78,6 +78,7 @@ def parse_csv(csv_path=CSV_FILE):
                 'year': (row.get('Release year-month (e.g. 2015-01)') or '').strip(),
                 'processor': processor,
                 'processor_short': shorten_processor(processor),
+                'disk_space': (row.get('Range of disk space - e.g. 128GB-512GB  ') or '').strip(),
                 'ram_range': (row.get('Range of RAM - e.g. 8-32GB ') or '').strip(),
                 'ram_upgradeable': (row.get('Is RAM user-upgradable?') or '').strip(),
                 'ram_upgradeable_flag': yes_no_unknown(row.get('Is RAM user-upgradable?')),

@@ -23,6 +23,9 @@
                     <th class="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
                         Processor
                     </th>
+                    <th class="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider column-disk-space">
+                        Disk
+                    </th>
                     <th class="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
                         RAM
                     </th>
@@ -40,6 +43,7 @@
                     <td class="px-4 py-3 font-medium">{{ laptop.model }}</td>
                     <td class="px-4 py-3 text-sm text-gray-700">{{ laptop.year }}</td>
                     <td class="px-4 py-3 text-sm text-gray-700">{{ laptop.processor_short }}</td>
+                    <td class="px-4 py-3 text-sm text-gray-700 column-disk-space">{{ laptop.disk_space }}</td>
                     <td class="px-4 py-3 text-sm text-gray-700">{{ laptop.ram_range }}</td>
                     <td class="px-4 py-3 text-sm text-gray-700 column-ram-upgradeable" title="{{ laptop.ram_upgradeable }}">
                         {% if laptop.ram_upgradeable_flag == "Yes" %}

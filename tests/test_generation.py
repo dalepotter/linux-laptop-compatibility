@@ -67,3 +67,9 @@ def test_index_shows_ram_and_upgradeability(temp_output_dir):
     assert '8GB-64GB' in html
     assert '✓' in html
     assert '✗' in html
+
+
+def test_index_shows_disk_space(temp_output_dir):
+    generate_site([{'model': 'Dell XPS 13', 'disk_space': '256GB-2TB'}], temp_output_dir)
+    html = (temp_output_dir / 'index.html').read_text()
+    assert '256GB-2TB' in html

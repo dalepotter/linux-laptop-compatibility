@@ -54,3 +54,8 @@ def test_ram_fields_are_parsed(make_csv):
     assert laptop['ram_range'] == '8GB-32GB'
     assert laptop['ram_upgradeable'] == 'No (soldered to motherboard)'
     assert laptop['ram_upgradeable_flag'] == 'No'
+
+
+def test_disk_space_is_parsed(make_csv):
+    path = make_csv([{'Model': 'Dell XPS 13', 'Range of disk space - e.g. 128GB-512GB  ': ' 256GB-2TB '}])
+    assert parse_csv(path)[0]['disk_space'] == '256GB-2TB'
