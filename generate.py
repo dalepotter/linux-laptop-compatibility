@@ -18,6 +18,14 @@ OUTPUT_DIR = 'output'
 TEMPLATES_DIR = 'templates'
 
 
+def slugify(text):
+    """Convert text to a URL-friendly slug"""
+    text = text.lower()
+    text = re.sub(r'[^\w\s-]', '', text)
+    text = re.sub(r'[-\s]+', '-', text)
+    return text.strip('-')
+
+
 def normalise_confidence(text):
     """Reduce free-text confidence to High, Medium, Low or Unknown"""
     text = (text or '').lower()
@@ -71,11 +79,13 @@ def parse_csv(csv_path=CSV_FILE):
             if not model:
                 continue
 
+            year = (row.get('Release year-month (e.g. 2015-01)') or '').strip()
             processor = (row.get('Processor (make and model)') or '').strip()
 
             laptops.append({
+                'id': slugify(f"{model}-{year}"),
                 'model': model,
-                'year': (row.get('Release year-month (e.g. 2015-01)') or '').strip(),
+                'year': year,
                 'processor': processor,
                 'processor_short': shorten_processor(processor),
                 'disk_space': (row.get('Range of disk space - e.g. 128GB-512GB  ') or '').strip(),
@@ -99,14 +109,21 @@ def generate_site(laptops, output_dir=OUTPUT_DIR):
     if output_path.exists():
         shutil.rmtree(output_path)
     output_path.mkdir(parents=True)
+    (output_path / 'laptops').mkdir()
 
-    context = {
-        'generation_date': datetime.now().strftime('%Y-%m-%d'),
-        'root': '',
-    }
+    # `root` is the relative path from a page back to the site root, so links
+    # and assets work from sub-directories and under the GitHub Pages sub-path
+    generation_date = datetime.now().strftime('%Y-%m-%d')
 
-    index_html = env.get_template('index.html').render(laptops=laptops, **context)
+    index_html = env.get_template('index.html').render(
+        laptops=laptops, generation_date=generation_date, root='')
     (output_path / 'index.html').write_text(index_html, encoding='utf-8')
+
+    laptop_template = env.get_template('laptop.html')
+    for laptop in laptops:
+        laptop_html = laptop_template.render(
+            laptop=laptop, generation_date=generation_date, root='../')
+        (output_path / 'laptops' / f"{laptop['id']}.html").write_text(laptop_html, encoding='utf-8')
 
     return output_path
 

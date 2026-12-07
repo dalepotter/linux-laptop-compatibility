@@ -40,7 +40,11 @@
             <tbody class="divide-y divide-gray-200">
                 {% for laptop in laptops %}
                 <tr class="laptop-row hover:bg-gray-50">
-                    <td class="px-4 py-3 font-medium">{{ laptop.model }}</td>
+                    <td class="px-4 py-3">
+                        <a href="laptops/{{ laptop.id }}.html" class="text-blue-600 hover:text-blue-800 font-medium">
+                            {{ laptop.model }}
+                        </a>
+                    </td>
                     <td class="px-4 py-3 text-sm text-gray-700">{{ laptop.year }}</td>
                     <td class="px-4 py-3 text-sm text-gray-700">{{ laptop.processor_short }}</td>
                     <td class="px-4 py-3 text-sm text-gray-700 column-disk-space">{{ laptop.disk_space }}</td>

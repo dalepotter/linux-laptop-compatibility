@@ -1,6 +1,6 @@
 import pytest
 
-from generate import normalise_confidence, shorten_processor, yes_no_unknown
+from generate import normalise_confidence, shorten_processor, slugify, yes_no_unknown
 
 
 @pytest.mark.parametrize('text, expected', [
@@ -49,3 +49,14 @@ def test_shorten_processor_unknown_when_empty(empty):
 ])
 def test_yes_no_unknown(text, expected):
     assert yes_no_unknown(text) == expected
+
+
+@pytest.mark.parametrize('text, expected', [
+    ('Dell XPS 13', 'dell-xps-13'),
+    ('ThinkPad X1 Carbon (Gen 9)', 'thinkpad-x1-carbon-gen-9'),
+    ('HP  Spectre -- x360', 'hp-spectre-x360'),
+    ('Framework Laptop 13-2021-08', 'framework-laptop-13-2021-08'),
+    ('  -Trailing- ', 'trailing'),
+])
+def test_slugify(text, expected):
+    assert slugify(text) == expected

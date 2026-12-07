@@ -59,3 +59,13 @@ def test_ram_fields_are_parsed(make_csv):
 def test_disk_space_is_parsed(make_csv):
     path = make_csv([{'Model': 'Dell XPS 13', 'Range of disk space - e.g. 128GB-512GB  ': ' 256GB-2TB '}])
     assert parse_csv(path)[0]['disk_space'] == '256GB-2TB'
+
+
+def test_id_is_slug_of_model_and_year(make_csv):
+    path = make_csv([{'Model': 'Dell XPS 13', 'Release year-month (e.g. 2015-01)': '2021-03'}])
+    assert parse_csv(path)[0]['id'] == 'dell-xps-13-2021-03'
+
+
+def test_laptop_ids_are_unique():
+    ids = [laptop['id'] for laptop in parse_csv()]
+    assert len(ids) == len(set(ids))

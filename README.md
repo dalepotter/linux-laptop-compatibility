@@ -13,6 +13,7 @@ A static site generator that transforms Ubuntu laptops compatibility data into a
 - Shows each laptop's processor, shortened to stay readable
 - Shows RAM range and whether RAM is user-upgradeable
 - Shows the available disk space range
+- A page for each laptop, linked from the list
 
 ## Setup
 

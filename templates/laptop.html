@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}{{ laptop.model }} - Ubuntu Compatibility{% endblock %}
+
+{% block content %}
+<!-- Header Section -->
+<div class="mb-6">
+    <div class="flex items-start justify-between">
+        <div>
+            <h1 class="text-4xl font-bold text-gray-900 mb-2">{{ laptop.model }}</h1>
+            <p class="text-gray-600">Released {{ laptop.year }}</p>
+        </div>
+        <div>
+            <span class="badge confidence-{{ laptop.confidence|lower }} text-lg">
+                {{ laptop.confidence }} Confidence
+            </span>
+        </div>
+    </div>
+    <div class="mt-4">
+        <a href="{{ root }}index.html" class="px-4 py-2 bg-gray-200 text-gray-800 rounded hover:bg-gray-300 font-medium no-print">
+            Back to Browse
+        </a>
+    </div>
+</div>
+{% endblock %}
