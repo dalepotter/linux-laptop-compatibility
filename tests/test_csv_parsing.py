@@ -69,3 +69,28 @@ def test_id_is_slug_of_model_and_year(make_csv):
 def test_laptop_ids_are_unique():
     ids = [laptop['id'] for laptop in parse_csv()]
     assert len(ids) == len(set(ids))
+
+
+def test_spec_fields_are_parsed(make_csv):
+    path = make_csv([{
+        'Model': 'Dell XPS 13',
+        'Ports': '2x Thunderbolt 4',
+        'Case material': 'Aluminium',
+        'Charging mechanism (e.g. USB-C vs. barrel charger)': 'USB-C',
+        'Physical dimensions (cm)': '29.6 x 19.9 x 1.5',
+        'URL of review on release': 'https://example.com/review',
+        'Typical rating (number of stars) on release': '4.5/5',
+    }])
+    laptop = parse_csv(path)[0]
+    assert laptop['ports'] == '2x Thunderbolt 4'
+    assert laptop['case_material'] == 'Aluminium'
+    assert laptop['charging'] == 'USB-C'
+    assert laptop['dimensions'] == '29.6 x 19.9 x 1.5'
+    assert laptop['review_url'] == 'https://example.com/review'
+    assert laptop['rating'] == '4.5/5'
+
+
+def test_missing_columns_parse_as_empty_strings(make_csv):
+    laptop = parse_csv(make_csv([{'Model': 'Dell XPS 13'}]))[0]
+    for field in ('year', 'processor', 'disk_space', 'ram_range', 'ports', 'charging', 'rating'):
+        assert laptop[field] == ''

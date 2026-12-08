@@ -65,6 +65,11 @@ def yes_no_unknown(text):
     return 'Unknown'
 
 
+def get_field(row, column):
+    """Return a stripped CSV value, or '' if the column is missing or empty"""
+    return (row.get(column) or '').strip()
+
+
 def parse_csv(csv_path=CSV_FILE):
     """Parse the CSV file and return a list of laptop dictionaries"""
     laptops = []
@@ -73,14 +78,15 @@ def parse_csv(csv_path=CSV_FILE):
         reader = csv.DictReader(f)
 
         for row in reader:
-            model = (row.get('Model') or '').strip()
+            model = get_field(row, 'Model')
 
             # Skip empty rows
             if not model:
                 continue
 
-            year = (row.get('Release year-month (e.g. 2015-01)') or '').strip()
-            processor = (row.get('Processor (make and model)') or '').strip()
+            year = get_field(row, 'Release year-month (e.g. 2015-01)')
+            processor = get_field(row, 'Processor (make and model)')
+            ram_upgradeable = get_field(row, 'Is RAM user-upgradable?')
 
             laptops.append({
                 'id': slugify(f"{model}-{year}"),
@@ -88,10 +94,16 @@ def parse_csv(csv_path=CSV_FILE):
                 'year': year,
                 'processor': processor,
                 'processor_short': shorten_processor(processor),
-                'disk_space': (row.get('Range of disk space - e.g. 128GB-512GB  ') or '').strip(),
-                'ram_range': (row.get('Range of RAM - e.g. 8-32GB ') or '').strip(),
-                'ram_upgradeable': (row.get('Is RAM user-upgradable?') or '').strip(),
-                'ram_upgradeable_flag': yes_no_unknown(row.get('Is RAM user-upgradable?')),
+                'disk_space': get_field(row, 'Range of disk space - e.g. 128GB-512GB  '),
+                'ram_range': get_field(row, 'Range of RAM - e.g. 8-32GB '),
+                'ram_upgradeable': ram_upgradeable,
+                'ram_upgradeable_flag': yes_no_unknown(ram_upgradeable),
+                'ports': get_field(row, 'Ports'),
+                'case_material': get_field(row, 'Case material'),
+                'charging': get_field(row, 'Charging mechanism (e.g. USB-C vs. barrel charger)'),
+                'dimensions': get_field(row, 'Physical dimensions (cm)'),
+                'review_url': get_field(row, 'URL of review on release'),
+                'rating': get_field(row, 'Typical rating (number of stars) on release'),
                 'confidence': normalise_confidence(row.get('Confidence level on overall Ubuntu compatibility')),
             })
 

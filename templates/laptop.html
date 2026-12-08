@@ -22,4 +22,53 @@
         </a>
     </div>
 </div>
+
+<!-- Specifications -->
+<div id="specs" class="bg-white rounded-lg shadow-md p-6 mb-6">
+    <h2 class="text-2xl font-bold text-gray-900 mb-4">Specifications</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+            <h3 class="font-semibold text-gray-700 mb-1">Processor</h3>
+            <p class="text-gray-600">{{ laptop.processor }}</p>
+        </div>
+        <div>
+            <h3 class="font-semibold text-gray-700 mb-1">RAM</h3>
+            <p class="text-gray-600">{{ laptop.ram_range }}</p>
+        </div>
+        <div>
+            <h3 class="font-semibold text-gray-700 mb-1">Storage</h3>
+            <p class="text-gray-600">{{ laptop.disk_space }}</p>
+        </div>
+        <div>
+            <h3 class="font-semibold text-gray-700 mb-1">RAM Upgradeable</h3>
+            <p class="text-gray-600">{{ laptop.ram_upgradeable }}</p>
+        </div>
+        <div>
+            <h3 class="font-semibold text-gray-700 mb-1">Ports</h3>
+            <p class="text-gray-600">{{ laptop.ports }}</p>
+        </div>
+        <div>
+            <h3 class="font-semibold text-gray-700 mb-1">Case Material</h3>
+            <p class="text-gray-600">{{ laptop.case_material }}</p>
+        </div>
+        <div>
+            <h3 class="font-semibold text-gray-700 mb-1">Charging</h3>
+            <p class="text-gray-600">{{ laptop.charging }}</p>
+        </div>
+        <div>
+            <h3 class="font-semibold text-gray-700 mb-1">Dimensions</h3>
+            <p class="text-gray-600">{{ laptop.dimensions }}</p>
+        </div>
+        <div class="md:col-span-2">
+            <h3 class="font-semibold text-gray-700 mb-1">Review on Release</h3>
+            <p class="text-gray-600">
+                {% if laptop.review_url %}
+                    <a href="{{ laptop.review_url }}" target="_blank" rel="noopener" class="text-blue-600 hover:text-blue-800">{{ laptop.rating or laptop.review_url }}</a>
+                {% else %}
+                    {{ laptop.rating }}
+                {% endif %}
+            </p>
+        </div>
+    </div>
+</div>
 {% endblock %}

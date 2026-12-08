@@ -100,3 +100,24 @@ def test_laptop_page_links_back_to_list(temp_output_dir):
     generate_site([make_laptop(id='dell-xps')], temp_output_dir)
     html = (temp_output_dir / 'laptops' / 'dell-xps.html').read_text()
     assert 'href="../index.html"' in html
+
+
+def test_laptop_page_shows_full_specs(temp_output_dir):
+    laptop = make_laptop(
+        id='dell-xps', processor='Intel Core i7-1165G7 (4 cores)', ram_range='8GB-32GB',
+        disk_space='256GB-2TB', ram_upgradeable='No (soldered)', ports='2x Thunderbolt 4',
+        case_material='Aluminium', charging='USB-C', dimensions='29.6 x 19.9 x 1.5',
+    )
+    generate_site([laptop], temp_output_dir)
+    html = (temp_output_dir / 'laptops' / 'dell-xps.html').read_text()
+    for value in ('Intel Core i7-1165G7 (4 cores)', '8GB-32GB', '256GB-2TB', 'No (soldered)',
+                  '2x Thunderbolt 4', 'Aluminium', 'USB-C', '29.6 x 19.9 x 1.5'):
+        assert value in html
+
+
+def test_laptop_page_links_launch_review(temp_output_dir):
+    laptop = make_laptop(id='dell-xps', review_url='https://example.com/review', rating='4.5/5')
+    generate_site([laptop], temp_output_dir)
+    html = (temp_output_dir / 'laptops' / 'dell-xps.html').read_text()
+    assert 'href="https://example.com/review"' in html
+    assert '4.5/5' in html
