@@ -1,6 +1,6 @@
 import pytest
 
-from generate import normalise_confidence, shorten_processor, slugify, yes_no_unknown
+from generate import determine_status, normalise_confidence, shorten_processor, slugify, yes_no_unknown
 
 
 @pytest.mark.parametrize('text, expected', [
@@ -60,3 +60,29 @@ def test_yes_no_unknown(text, expected):
 ])
 def test_slugify(text, expected):
     assert slugify(text) == expected
+
+
+@pytest.mark.parametrize('text, expected', [
+    # Explicit status at the start
+    ('Works out of the box', 'Works'),
+    ('Partial - needs firmware', 'Partial'),
+    ('Problematic on 20.04', 'Problematic'),
+    ('Poor battery life', 'Problematic'),
+    ('Excellent support', 'Works'),
+    ('Good, with a recent kernel', 'Works'),
+    ('Fair', 'Partial'),
+    # Keyword fallbacks
+    ('The Intel AX201 card is fully supported', 'Works'),
+    ('Requires a kernel upgrade', 'Partial'),
+    ('Bluetooth is broken after suspend', 'Problematic'),
+    # Negative beats partial beats positive
+    ('Supported, but some issues after suspend', 'Partial'),
+    ('Supported in theory but does not work in practice', 'Problematic'),
+    # Nothing to go on
+    ('', 'Unknown'),
+    ('   ', 'Unknown'),
+    (None, 'Unknown'),
+    ('Untested', 'Unknown'),
+])
+def test_determine_status(text, expected):
+    assert determine_status(text) == expected

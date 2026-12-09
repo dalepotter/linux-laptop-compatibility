@@ -121,3 +121,11 @@ def test_laptop_page_links_launch_review(temp_output_dir):
     html = (temp_output_dir / 'laptops' / 'dell-xps.html').read_text()
     assert 'href="https://example.com/review"' in html
     assert '4.5/5' in html
+
+
+def test_laptop_page_shows_wifi_status_and_notes(temp_output_dir):
+    laptop = make_laptop(id='dell-xps', wifi_status='Partial', wifi_compat='Needs newer firmware')
+    generate_site([laptop], temp_output_dir)
+    html = (temp_output_dir / 'laptops' / 'dell-xps.html').read_text()
+    assert 'class="badge status-partial">Partial<' in html
+    assert 'Needs newer firmware' in html

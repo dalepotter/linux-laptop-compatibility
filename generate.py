@@ -65,6 +65,40 @@ def yes_no_unknown(text):
     return 'Unknown'
 
 
+def determine_status(text):
+    """Determine a Works / Partial / Problematic / Unknown status from description text"""
+    if not text or text.strip() == '':
+        return 'Unknown'
+
+    text_lower = text.lower()
+
+    # Explicit status at the start of the text
+    if text_lower.startswith('works'):
+        return 'Works'
+    elif text_lower.startswith('partial'):
+        return 'Partial'
+    elif text_lower.startswith('problematic') or text_lower.startswith('poor'):
+        return 'Problematic'
+    elif text_lower.startswith('excellent') or text_lower.startswith('good'):
+        return 'Works'
+    elif text_lower.startswith('fair'):
+        return 'Partial'
+
+    # Otherwise, look for tell-tale words (negative beats partial beats positive)
+    positive_words = ['works', 'functional', 'supported', 'excellent', 'good']
+    negative_words = ['not work', "doesn't work", 'broken', 'unsupported', 'poor', 'problematic']
+    partial_words = ['partial', 'requires', 'may need', 'some issues', 'workaround']
+
+    if any(word in text_lower for word in negative_words):
+        return 'Problematic'
+    elif any(word in text_lower for word in partial_words):
+        return 'Partial'
+    elif any(word in text_lower for word in positive_words):
+        return 'Works'
+
+    return 'Unknown'
+
+
 def get_field(row, column):
     """Return a stripped CSV value, or '' if the column is missing or empty"""
     return (row.get(column) or '').strip()
@@ -87,6 +121,7 @@ def parse_csv(csv_path=CSV_FILE):
             year = get_field(row, 'Release year-month (e.g. 2015-01)')
             processor = get_field(row, 'Processor (make and model)')
             ram_upgradeable = get_field(row, 'Is RAM user-upgradable?')
+            wifi_compat = get_field(row, 'Ubuntu compatibility: WiFi')
 
             laptops.append({
                 'id': slugify(f"{model}-{year}"),
@@ -104,6 +139,8 @@ def parse_csv(csv_path=CSV_FILE):
                 'dimensions': get_field(row, 'Physical dimensions (cm)'),
                 'review_url': get_field(row, 'URL of review on release'),
                 'rating': get_field(row, 'Typical rating (number of stars) on release'),
+                'wifi_compat': wifi_compat,
+                'wifi_status': determine_status(wifi_compat),
                 'confidence': normalise_confidence(row.get('Confidence level on overall Ubuntu compatibility')),
             })
 

@@ -71,4 +71,13 @@
         </div>
     </div>
 </div>
+
+<!-- WiFi Compatibility -->
+<div id="wifi" class="bg-white rounded-lg shadow-md p-6 mb-6">
+    <div class="flex items-center justify-between mb-4">
+        <h2 class="text-2xl font-bold text-gray-900">WiFi Compatibility</h2>
+        <span class="badge status-{{ laptop.wifi_status|lower }}">{{ laptop.wifi_status }}</span>
+    </div>
+    <p class="text-gray-700">{{ laptop.wifi_compat }}</p>
+</div>
 {% endblock %}

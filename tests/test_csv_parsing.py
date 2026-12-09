@@ -94,3 +94,10 @@ def test_missing_columns_parse_as_empty_strings(make_csv):
     laptop = parse_csv(make_csv([{'Model': 'Dell XPS 13'}]))[0]
     for field in ('year', 'processor', 'disk_space', 'ram_range', 'ports', 'charging', 'rating'):
         assert laptop[field] == ''
+
+
+def test_wifi_compatibility_is_parsed(make_csv):
+    path = make_csv([{'Model': 'Dell XPS 13', 'Ubuntu compatibility: WiFi': 'Works out of the box'}])
+    laptop = parse_csv(path)[0]
+    assert laptop['wifi_compat'] == 'Works out of the box'
+    assert laptop['wifi_status'] == 'Works'
