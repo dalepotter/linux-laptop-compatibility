@@ -14,7 +14,7 @@ A static site generator that transforms Ubuntu laptops compatibility data into a
 - Shows RAM range and whether RAM is user-upgradeable
 - Shows the available disk space range
 - A page for each laptop, linked from the list, with its full specifications
-- Per-component Ubuntu compatibility on each laptop page (Works / Partial / Problematic / Unknown): WiFi
+- Per-component Ubuntu compatibility on each laptop page (Works / Partial / Problematic / Unknown): WiFi, touchpad, speakers, microphone, thermals and battery, plus other notes
 
 ## Setup
 

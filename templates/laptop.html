@@ -1,5 +1,13 @@
 {% extends "base.html" %}
 
+{% macro component(key, title, heading='h2') %}
+    <div class="flex items-center justify-between mb-4">
+        <{{ heading }} class="{{ 'text-2xl font-bold text-gray-900' if heading == 'h2' else 'text-xl font-semibold text-gray-800' }}">{{ title }}</{{ heading }}>
+        <span class="badge status-{{ laptop[key ~ '_status']|lower }}">{{ laptop[key ~ '_status'] }}</span>
+    </div>
+    <p class="text-gray-700 mb-4">{{ laptop[key ~ '_compat'] }}</p>
+{% endmacro %}
+
 {% block title %}{{ laptop.model }} - Ubuntu Compatibility{% endblock %}
 
 {% block content %}
@@ -72,12 +80,33 @@
     </div>
 </div>
 
-<!-- WiFi Compatibility -->
+<!-- Ubuntu Compatibility, by component -->
 <div id="wifi" class="bg-white rounded-lg shadow-md p-6 mb-6">
-    <div class="flex items-center justify-between mb-4">
-        <h2 class="text-2xl font-bold text-gray-900">WiFi Compatibility</h2>
-        <span class="badge status-{{ laptop.wifi_status|lower }}">{{ laptop.wifi_status }}</span>
-    </div>
-    <p class="text-gray-700">{{ laptop.wifi_compat }}</p>
+    {{ component('wifi', 'WiFi Compatibility') }}
 </div>
+
+<div id="touchpad" class="bg-white rounded-lg shadow-md p-6 mb-6">
+    {{ component('touchpad', 'Touchpad Compatibility') }}
+</div>
+
+<div id="audio" class="bg-white rounded-lg shadow-md p-6 mb-6">
+    <h2 class="text-2xl font-bold text-gray-900 mb-4">Audio Compatibility</h2>
+    {{ component('speakers', 'Speakers', 'h3') }}
+    {{ component('microphone', 'Microphone', 'h3') }}
+</div>
+
+<div id="thermal" class="bg-white rounded-lg shadow-md p-6 mb-6">
+    {{ component('thermal', 'Thermal Management') }}
+</div>
+
+<div id="battery" class="bg-white rounded-lg shadow-md p-6 mb-6">
+    {{ component('battery', 'Battery Life') }}
+</div>
+
+{% if laptop.other_compat %}
+<div id="other" class="bg-white rounded-lg shadow-md p-6 mb-6">
+    <h2 class="text-2xl font-bold text-gray-900 mb-4">Other Compatibility Notes</h2>
+    <p class="text-gray-700 mb-4">{{ laptop.other_compat }}</p>
+</div>
+{% endif %}
 {% endblock %}

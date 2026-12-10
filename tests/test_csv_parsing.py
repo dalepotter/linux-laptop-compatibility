@@ -1,4 +1,6 @@
-from generate import parse_csv
+import pytest
+
+from generate import COMPONENT_COLUMNS, parse_csv
 
 
 def test_parse_csv_returns_laptops():
@@ -101,3 +103,23 @@ def test_wifi_compatibility_is_parsed(make_csv):
     laptop = parse_csv(path)[0]
     assert laptop['wifi_compat'] == 'Works out of the box'
     assert laptop['wifi_status'] == 'Works'
+
+
+@pytest.mark.parametrize('component, column', COMPONENT_COLUMNS.items())
+def test_component_compatibility_is_parsed(make_csv, component, column):
+    path = make_csv([{'Model': 'Dell XPS 13', column: 'Partial - needs a newer kernel'}])
+    laptop = parse_csv(path)[0]
+    assert laptop[f'{component}_compat'] == 'Partial - needs a newer kernel'
+    assert laptop[f'{component}_status'] == 'Partial'
+
+
+def test_component_columns_exist_in_the_data_file():
+    with open('ubuntu_laptops_compatability_data.csv', encoding='utf-8') as f:
+        header = f.readline()
+    for column in COMPONENT_COLUMNS.values():
+        assert f'"{column}"' in header
+
+
+def test_other_notes_are_parsed(make_csv):
+    path = make_csv([{'Model': 'Dell XPS 13', 'Ubuntu compatibility: Other ': 'Fingerprint reader unsupported'}])
+    assert parse_csv(path)[0]['other_compat'] == 'Fingerprint reader unsupported'

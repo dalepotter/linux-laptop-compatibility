@@ -17,6 +17,16 @@ CSV_FILE = 'ubuntu_laptops_compatability_data.csv'
 OUTPUT_DIR = 'output'
 TEMPLATES_DIR = 'templates'
 
+# Hardware components with a compatibility description (and derived status) in the CSV
+COMPONENT_COLUMNS = {
+    'wifi': 'Ubuntu compatibility: WiFi',
+    'touchpad': 'Ubuntu compatibility: Touchpad',
+    'speakers': 'Ubuntu compatibility: Speakers',
+    'microphone': 'Ubuntu compatibility: Microphone ',
+    'thermal': 'Ubuntu compatibility: Thermal management ',
+    'battery': 'Ubuntu compatibility: Battery life ',
+}
+
 
 def slugify(text):
     """Convert text to a URL-friendly slug"""
@@ -121,9 +131,8 @@ def parse_csv(csv_path=CSV_FILE):
             year = get_field(row, 'Release year-month (e.g. 2015-01)')
             processor = get_field(row, 'Processor (make and model)')
             ram_upgradeable = get_field(row, 'Is RAM user-upgradable?')
-            wifi_compat = get_field(row, 'Ubuntu compatibility: WiFi')
 
-            laptops.append({
+            laptop = {
                 'id': slugify(f"{model}-{year}"),
                 'model': model,
                 'year': year,
@@ -139,10 +148,16 @@ def parse_csv(csv_path=CSV_FILE):
                 'dimensions': get_field(row, 'Physical dimensions (cm)'),
                 'review_url': get_field(row, 'URL of review on release'),
                 'rating': get_field(row, 'Typical rating (number of stars) on release'),
-                'wifi_compat': wifi_compat,
-                'wifi_status': determine_status(wifi_compat),
+                'other_compat': get_field(row, 'Ubuntu compatibility: Other '),
                 'confidence': normalise_confidence(row.get('Confidence level on overall Ubuntu compatibility')),
-            })
+            }
+
+            for component, column in COMPONENT_COLUMNS.items():
+                compat = get_field(row, column)
+                laptop[f'{component}_compat'] = compat
+                laptop[f'{component}_status'] = determine_status(compat)
+
+            laptops.append(laptop)
 
     return laptops
 

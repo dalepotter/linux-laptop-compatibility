@@ -1,4 +1,6 @@
-from generate import generate_site, parse_csv
+import pytest
+
+from generate import COMPONENT_COLUMNS, generate_site, parse_csv
 from tests.factories import make_laptop
 
 
@@ -129,3 +131,22 @@ def test_laptop_page_shows_wifi_status_and_notes(temp_output_dir):
     html = (temp_output_dir / 'laptops' / 'dell-xps.html').read_text()
     assert 'class="badge status-partial">Partial<' in html
     assert 'Needs newer firmware' in html
+
+
+@pytest.mark.parametrize('component', COMPONENT_COLUMNS)
+def test_laptop_page_shows_each_component(temp_output_dir, component):
+    laptop = make_laptop(id='dell-xps', **{
+        f'{component}_status': 'Problematic',
+        f'{component}_compat': f'{component} notes',
+    })
+    generate_site([laptop], temp_output_dir)
+    html = (temp_output_dir / 'laptops' / 'dell-xps.html').read_text()
+    assert 'class="badge status-problematic">Problematic<' in html
+    assert f'{component} notes' in html
+
+
+def test_other_notes_only_shown_when_present(temp_output_dir):
+    laptops = [make_laptop(id='with', other_compat='Fingerprint reader unsupported'), make_laptop(id='without')]
+    generate_site(laptops, temp_output_dir)
+    assert 'Other Compatibility Notes' in (temp_output_dir / 'laptops' / 'with.html').read_text()
+    assert 'Other Compatibility Notes' not in (temp_output_dir / 'laptops' / 'without.html').read_text()
