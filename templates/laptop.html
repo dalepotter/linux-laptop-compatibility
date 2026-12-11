@@ -5,7 +5,7 @@
         <{{ heading }} class="{{ 'text-2xl font-bold text-gray-900' if heading == 'h2' else 'text-xl font-semibold text-gray-800' }}">{{ title }}</{{ heading }}>
         <span class="badge status-{{ laptop[key ~ '_status']|lower }}">{{ laptop[key ~ '_status'] }}</span>
     </div>
-    <p class="text-gray-700 mb-4">{{ laptop[key ~ '_compat'] }}</p>
+    <p class="text-gray-700 mb-4">{{ laptop[key ~ '_compat']|format_text }}</p>
 {% endmacro %}
 
 {% block title %}{{ laptop.model }} - Ubuntu Compatibility{% endblock %}
@@ -106,7 +106,7 @@
 {% if laptop.other_compat %}
 <div id="other" class="bg-white rounded-lg shadow-md p-6 mb-6">
     <h2 class="text-2xl font-bold text-gray-900 mb-4">Other Compatibility Notes</h2>
-    <p class="text-gray-700 mb-4">{{ laptop.other_compat }}</p>
+    <p class="text-gray-700 mb-4">{{ laptop.other_compat|format_text }}</p>
 </div>
 {% endif %}
 {% endblock %}

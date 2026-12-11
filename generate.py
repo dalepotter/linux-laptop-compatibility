@@ -11,11 +11,15 @@ from datetime import datetime
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from markupsafe import Markup, escape
 
 # Configuration
 CSV_FILE = 'ubuntu_laptops_compatability_data.csv'
 OUTPUT_DIR = 'output'
 TEMPLATES_DIR = 'templates'
+
+URL_PATTERN = re.compile(r'https?://[^\s<>"]+')
+TRAILING_PUNCTUATION = '.,;:!?)'
 
 # Hardware components with a compatibility description (and derived status) in the CSV
 COMPONENT_COLUMNS = {
@@ -109,6 +113,32 @@ def determine_status(text):
     return 'Unknown'
 
 
+def linkify_urls(text):
+    """HTML-escape text and turn any URLs in it into links"""
+    if not text:
+        return Markup('')
+
+    parts = []
+    position = 0
+    for match in URL_PATTERN.finditer(text):
+        # Punctuation straight after a URL belongs to the sentence, not the link
+        url = match.group(0).rstrip(TRAILING_PUNCTUATION)
+        parts.append(escape(text[position:match.start()]))
+        parts.append(Markup(
+            '<a href="{0}" target="_blank" rel="noopener" '
+            'class="text-blue-600 hover:text-blue-800 underline break-all">{0}</a>'
+        ).format(url))
+        position = match.start() + len(url)
+    parts.append(escape(text[position:]))
+
+    return Markup('').join(parts)
+
+
+def format_text(text):
+    """Format free text for HTML: escape it, link URLs and keep line breaks"""
+    return linkify_urls(text).replace('\n', Markup('<br>'))
+
+
 def get_field(row, column):
     """Return a stripped CSV value, or '' if the column is missing or empty"""
     return (row.get(column) or '').strip()
@@ -168,6 +198,7 @@ def generate_site(laptops, output_dir=OUTPUT_DIR):
         loader=FileSystemLoader(TEMPLATES_DIR),
         autoescape=select_autoescape(['html']),
     )
+    env.filters['format_text'] = format_text
 
     output_path = Path(output_dir)
     if output_path.exists():

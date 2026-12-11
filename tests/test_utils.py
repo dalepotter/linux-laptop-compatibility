@@ -1,6 +1,9 @@
 import pytest
 
-from generate import determine_status, normalise_confidence, shorten_processor, slugify, yes_no_unknown
+from generate import (
+    determine_status, format_text, linkify_urls, normalise_confidence, shorten_processor, slugify,
+    yes_no_unknown,
+)
 
 
 @pytest.mark.parametrize('text, expected', [
@@ -86,3 +89,32 @@ def test_slugify(text, expected):
 ])
 def test_determine_status(text, expected):
     assert determine_status(text) == expected
+
+
+def test_linkify_urls_wraps_urls_in_links():
+    html = linkify_urls('See https://wiki.ubuntu.com/XPS for details')
+    assert html.startswith('See <a href="https://wiki.ubuntu.com/XPS"')
+    assert '>https://wiki.ubuntu.com/XPS</a> for details' in html
+
+
+def test_linkify_urls_keeps_trailing_punctuation_outside_the_link():
+    html = linkify_urls('Fixed upstream (https://bugs.launchpad.net/123).')
+    assert 'href="https://bugs.launchpad.net/123"' in html
+    assert html.endswith('</a>).')
+
+
+def test_linkify_urls_escapes_html():
+    assert linkify_urls('<b>bold</b> & more') == '&lt;b&gt;bold&lt;/b&gt; &amp; more'
+
+
+def test_linkify_urls_leaves_plain_text_alone():
+    assert linkify_urls('Works out of the box') == 'Works out of the box'
+
+
+@pytest.mark.parametrize('empty', ['', None])
+def test_linkify_urls_empty(empty):
+    assert linkify_urls(empty) == ''
+
+
+def test_format_text_keeps_line_breaks():
+    assert format_text('Line one\nLine two') == 'Line one<br>Line two'

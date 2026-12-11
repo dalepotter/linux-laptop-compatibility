@@ -150,3 +150,10 @@ def test_other_notes_only_shown_when_present(temp_output_dir):
     generate_site(laptops, temp_output_dir)
     assert 'Other Compatibility Notes' in (temp_output_dir / 'laptops' / 'with.html').read_text()
     assert 'Other Compatibility Notes' not in (temp_output_dir / 'laptops' / 'without.html').read_text()
+
+
+def test_laptop_page_links_urls_in_notes(temp_output_dir):
+    laptop = make_laptop(id='dell-xps', wifi_compat='Works.\nSee https://example.com/wifi')
+    generate_site([laptop], temp_output_dir)
+    html = (temp_output_dir / 'laptops' / 'dell-xps.html').read_text()
+    assert 'Works.<br>See <a href="https://example.com/wifi"' in html
