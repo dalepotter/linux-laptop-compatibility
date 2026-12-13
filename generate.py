@@ -21,6 +21,8 @@ TEMPLATES_DIR = 'templates'
 URL_PATTERN = re.compile(r'https?://[^\s<>"]+')
 TRAILING_PUNCTUATION = '.,;:!?)'
 
+SOURCE_SUFFIX = ' (source URL or logic used) – e.g. '
+
 # Hardware components with a compatibility description (and derived status) in the CSV
 COMPONENT_COLUMNS = {
     'wifi': 'Ubuntu compatibility: WiFi',
@@ -144,6 +146,20 @@ def get_field(row, column):
     return (row.get(column) or '').strip()
 
 
+def get_source(row, column):
+    """Return the source/reasoning for a compatibility column.
+
+    Source columns are named after their component column, followed by a long
+    example, e.g. "Ubuntu compatibility: WiFi (source URL or logic used) – e.g. ...",
+    so match on the prefix rather than the exact (and inconsistent) full name.
+    """
+    prefix = column.strip() + SOURCE_SUFFIX
+    for name, value in row.items():
+        if name and name.startswith(prefix):
+            return (value or '').strip()
+    return ''
+
+
 def parse_csv(csv_path=CSV_FILE):
     """Parse the CSV file and return a list of laptop dictionaries"""
     laptops = []
@@ -186,6 +202,8 @@ def parse_csv(csv_path=CSV_FILE):
                 compat = get_field(row, column)
                 laptop[f'{component}_compat'] = compat
                 laptop[f'{component}_status'] = determine_status(compat)
+                laptop[f'{component}_source'] = get_source(row, column)
+            laptop['other_source'] = get_source(row, 'Ubuntu compatibility: Other ')
 
             laptops.append(laptop)
 

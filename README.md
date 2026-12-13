@@ -16,6 +16,7 @@ A static site generator that transforms Ubuntu laptops compatibility data into a
 - A page for each laptop, linked from the list, with its full specifications
 - Per-component Ubuntu compatibility on each laptop page (Works / Partial / Problematic / Unknown): WiFi, touchpad, speakers, microphone, thermals and battery, plus other notes
 - URLs in compatibility notes are clickable, and multi-line notes keep their line breaks
+- The source or reasoning behind each compatibility claim
 
 ## Setup
 

@@ -157,3 +157,17 @@ def test_laptop_page_links_urls_in_notes(temp_output_dir):
     generate_site([laptop], temp_output_dir)
     html = (temp_output_dir / 'laptops' / 'dell-xps.html').read_text()
     assert 'Works.<br>See <a href="https://example.com/wifi"' in html
+
+
+def test_laptop_page_shows_sources(temp_output_dir):
+    laptop = make_laptop(id='dell-xps', wifi_source='https://example.com/wifi-source')
+    generate_site([laptop], temp_output_dir)
+    html = (temp_output_dir / 'laptops' / 'dell-xps.html').read_text()
+    assert 'View Sources & Technical Details' in html
+    assert 'href="https://example.com/wifi-source"' in html
+
+
+def test_laptop_page_hides_sources_when_missing(temp_output_dir):
+    generate_site([make_laptop(id='dell-xps')], temp_output_dir)
+    html = (temp_output_dir / 'laptops' / 'dell-xps.html').read_text()
+    assert 'View Sources & Technical Details' not in html

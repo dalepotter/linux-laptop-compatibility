@@ -1,3 +1,5 @@
+import csv
+
 import pytest
 
 from generate import COMPONENT_COLUMNS, parse_csv
@@ -123,3 +125,28 @@ def test_component_columns_exist_in_the_data_file():
 def test_other_notes_are_parsed(make_csv):
     path = make_csv([{'Model': 'Dell XPS 13', 'Ubuntu compatibility: Other ': 'Fingerprint reader unsupported'}])
     assert parse_csv(path)[0]['other_compat'] == 'Fingerprint reader unsupported'
+
+
+@pytest.mark.parametrize('component, column', COMPONENT_COLUMNS.items())
+def test_component_source_is_parsed(make_csv, component, column):
+    source_column = column.strip() + ' (source URL or logic used) – e.g. anything'
+    path = make_csv([{'Model': 'Dell XPS 13', column: 'Works', source_column: 'https://example.com/source'}])
+    assert parse_csv(path)[0][f'{component}_source'] == 'https://example.com/source'
+
+
+def test_missing_source_is_empty(make_csv):
+    assert parse_csv(make_csv([{'Model': 'Dell XPS 13'}]))[0]['wifi_source'] == ''
+
+
+def test_data_file_has_no_duplicate_columns():
+    with open('ubuntu_laptops_compatability_data.csv', encoding='utf-8') as f:
+        header = next(csv.reader(f))
+    assert len(header) == len(set(header))
+
+
+def test_every_component_has_a_source_column_in_the_data_file():
+    with open('ubuntu_laptops_compatability_data.csv', encoding='utf-8') as f:
+        header = next(csv.reader(f))
+    for column in list(COMPONENT_COLUMNS.values()) + ['Ubuntu compatibility: Other ']:
+        prefix = column.strip() + ' (source URL or logic used)'
+        assert any(name.startswith(prefix) for name in header), prefix
