@@ -205,6 +205,13 @@ def parse_csv(csv_path=CSV_FILE):
                 laptop[f'{component}_source'] = get_source(row, column)
             laptop['other_source'] = get_source(row, 'Ubuntu compatibility: Other ')
 
+            reviews = get_field(row, 'Ubuntu compatibility: User reviews (one per line)')
+            laptop['user_reviews'] = [review.strip() for review in reviews.split('\n') if review.strip()]
+
+            # Note the trailing space in this column name: it's in the CSV header
+            review_urls = get_field(row, 'Ubuntu compatibility: User reviews URLs (one or more) ')
+            laptop['review_urls'] = [word for word in review_urls.split() if word.startswith('http')]
+
             laptops.append(laptop)
 
     return laptops

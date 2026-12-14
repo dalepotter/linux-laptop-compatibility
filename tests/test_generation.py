@@ -171,3 +171,18 @@ def test_laptop_page_hides_sources_when_missing(temp_output_dir):
     generate_site([make_laptop(id='dell-xps')], temp_output_dir)
     html = (temp_output_dir / 'laptops' / 'dell-xps.html').read_text()
     assert 'View Sources & Technical Details' not in html
+
+
+def test_laptop_page_shows_user_reviews(temp_output_dir):
+    laptop = make_laptop(id='dell-xps', user_reviews=['Great on 22.04'], review_urls=['https://example.com/r1'])
+    generate_site([laptop], temp_output_dir)
+    html = (temp_output_dir / 'laptops' / 'dell-xps.html').read_text()
+    assert 'User Reviews' in html
+    assert 'Great on 22.04' in html
+    assert 'href="https://example.com/r1"' in html
+
+
+def test_laptop_page_without_reviews_has_no_reviews_section(temp_output_dir):
+    generate_site([make_laptop(id='dell-xps', user_reviews=[])], temp_output_dir)
+    html = (temp_output_dir / 'laptops' / 'dell-xps.html').read_text()
+    assert 'User Reviews' not in html

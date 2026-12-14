@@ -150,3 +150,23 @@ def test_every_component_has_a_source_column_in_the_data_file():
     for column in list(COMPONENT_COLUMNS.values()) + ['Ubuntu compatibility: Other ']:
         prefix = column.strip() + ' (source URL or logic used)'
         assert any(name.startswith(prefix) for name in header), prefix
+
+
+def test_user_reviews_are_split_one_per_line(make_csv):
+    path = make_csv([{
+        'Model': 'Dell XPS 13',
+        'Ubuntu compatibility: User reviews (one per line)': 'Great on 22.04\n\n  Fan is loud  \n',
+    }])
+    assert parse_csv(path)[0]['user_reviews'] == ['Great on 22.04', 'Fan is loud']
+
+
+def test_review_urls_keep_only_links(make_csv):
+    path = make_csv([{
+        'Model': 'Dell XPS 13',
+        'Ubuntu compatibility: User reviews URLs (one or more) ': 'https://a.example and http://b.example\nnot-a-url',
+    }])
+    assert parse_csv(path)[0]['review_urls'] == ['https://a.example', 'http://b.example']
+
+
+def test_review_urls_are_found_in_the_data_file():
+    assert any(laptop['review_urls'] for laptop in parse_csv())

@@ -122,4 +122,27 @@
     {{ source(laptop.other_source) }}
 </div>
 {% endif %}
+
+{% if laptop.user_reviews %}
+<div id="reviews" class="bg-white rounded-lg shadow-md p-6 mb-6">
+    <h2 class="text-2xl font-bold text-gray-900 mb-4">User Reviews</h2>
+    <div class="space-y-4">
+        {% for review in laptop.user_reviews %}
+        <div class="p-4 bg-gray-50 rounded-lg">
+            <p class="text-gray-700">{{ review|format_text }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    {% if laptop.review_urls %}
+    <div class="mt-4">
+        <h3 class="font-semibold text-gray-700 mb-2">Review Sources:</h3>
+        <ul class="list-disc list-inside space-y-1">
+            {% for url in laptop.review_urls %}
+            <li><a href="{{ url }}" target="_blank" rel="noopener" class="text-blue-600 hover:text-blue-800 text-sm break-all">{{ url }}</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+</div>
+{% endif %}
 {% endblock %}
